@@ -31,4 +31,11 @@ Venda, pagamento, NFC-e, gaveta, balanca e impressao no celular; manutencao comp
 
 ## Estado
 
-Apenas planejamento nesta fase: nenhum projeto MAUI, tela ou codigo de implementacao foi criado.
+Fundacao **M0** implementada (somente leitura, sem escrita e sem push/notificacoes):
+
+- `src/Agilium.Mobile` — app .NET MAUI (`net9.0-android`): login Manager, selecao de empresa com busca e ultima empresa lembrada, sessao em `SecureStorage`, troca de empresa, logout com confirmacao, barra de abas por permissao (`TAG:1011`), tela de privacidade (`FLAG_SECURE`), modo somente leitura, acessibilidade base e tratamento 401/403/409/503.
+- `src/Agilium.Mobile.Core` — servicos e ViewModels testaveis (AuthService, SessionService, JWT reader, mapeamento de erros pt-BR, handler Bearer com 401 -> re-login).
+- `tests/Agilium.Mobile.Tests` — testes xUnit de servicos e ViewModels.
+
+Validacao: `dotnet build src\Agilium.Mobile\Agilium.Mobile.csproj -f net9.0-android` e `dotnet test tests\Agilium.Mobile.Tests\Agilium.Mobile.Tests.csproj`.
+Consultas (M1), supervisao PDV/relatorios (M2), escritas (M3) e extras (M4) permanecem pendentes conforme [docs/PLANEJAMENTO_MOBILE.md](docs/PLANEJAMENTO_MOBILE.md).

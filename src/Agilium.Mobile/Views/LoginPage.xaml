@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Agilium.Mobile.Core.ViewModels;assembly=Agilium.Mobile.Core"
+             xmlns:models="clr-namespace:Agilium.Mobile.Core.Models;assembly=Agilium.Mobile.Core"
+             xmlns:controls="clr-namespace:Agilium.Mobile.Controls"
+             x:Class="Agilium.Mobile.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Title="Entrar"
+             Shell.NavBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,32,20,24" Spacing="14">
+
+            <controls:ReadOnlyBadge />
+
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Agilium Mobile"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="26"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Supervisão e consulta da sua operação" Style="{StaticResource BodyLabel}" />
+            </VerticalStackLayout>
+
+            <Border IsVisible="{Binding HasNoticeMessage}" Style="{StaticResource NoticeBorder}">
+                <Label Text="{Binding NoticeMessage}"
+                       TextColor="{AppThemeBinding Light={StaticResource Warning}, Dark={StaticResource WarningDark}}" />
+            </Border>
+
+            <Label Text="Empresa" Style="{StaticResource FieldLabel}" />
+
+            <Border IsVisible="{Binding HasSelectedCompany}" Style="{StaticResource ListCardBorder}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="{Binding SelectedCompany.DisplayName}" Style="{StaticResource SectionTitleLabel}" />
+                        <Label Text="{Binding SelectedCompany.CompanyId, StringFormat='Código {0}'}" Style="{StaticResource CaptionLabel}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1"
+                            Text="Trocar"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding ChangeCompanyCommand}"
+                            SemanticProperties.Description="Trocar empresa selecionada" />
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout IsVisible="{Binding ShowCompanyList}" Spacing="8">
+                <ActivityIndicator IsRunning="{Binding IsLoadingCompanies}"
+                                   IsVisible="{Binding IsLoadingCompanies}"
+                                   SemanticProperties.Description="Carregando empresas" />
+
+                <Border IsVisible="{Binding HasCompaniesError}" Style="{StaticResource NoticeBorder}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{Binding CompaniesError}" Style="{StaticResource ErrorLabel}" />
+                        <Button Text="Tentar novamente"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding LoadCompaniesCommand}"
+                                SemanticProperties.Description="Tentar carregar a lista de empresas novamente" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Entry Placeholder="Buscar empresa"
+                       Text="{Binding CompanySearch}"
+                       ClearButtonVisibility="WhileEditing"
+                       SemanticProperties.Description="Buscar empresa" />
+
+                <CollectionView ItemsSource="{Binding Companies}"
+                                SelectionMode="None"
+                                HeightRequest="200">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:CompanyOption">
+                            <Border Style="{StaticResource ListCardBorder}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnCompanyTapped" />
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding DisplayName}"
+                                       Style="{StaticResource BodyLabel}"
+                                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                                       SemanticProperties.Description="{Binding DisplayName}" />
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label IsVisible="{Binding IsCompanyListEmpty}"
+                       Text="Nenhuma empresa encontrada."
+                       Style="{StaticResource CaptionLabel}" />
+            </VerticalStackLayout>
+
+            <Label Text="Usuário" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="UsernameEntry"
+                   Placeholder="Usuário"
+                   Text="{Binding UserName}"
+                   Keyboard="Default"
+                   ReturnType="Next"
+                   IsEnabled="{Binding IsNotSigningIn}"
+                   SemanticProperties.Description="Usuário" />
+
+            <Label Text="Senha" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="PasswordEntry"
+                   Placeholder="Senha"
+                   Text="{Binding Password}"
+                   IsPassword="True"
+                   ReturnType="Done"
+                   IsEnabled="{Binding IsNotSigningIn}"
+                   Completed="OnPasswordCompleted"
+                   SemanticProperties.Description="Senha" />
+
+            <Label IsVisible="{Binding HasErrorMessage}"
+                   Text="{Binding ErrorMessage}"
+                   Style="{StaticResource ErrorLabel}" />
+
+            <Button Text="Entrar"
+                    Command="{Binding SignInCommand}"
+                    SemanticProperties.Description="Entrar no aplicativo" />
+            <ActivityIndicator IsRunning="{Binding IsSigningIn}"
+                               IsVisible="{Binding IsSigningIn}"
+                               SemanticProperties.Description="Entrando" />
+
+            <Label Style="{StaticResource CaptionLabel}"
+                   Text="Sua senha não é armazenada. A sessão expira em 15 minutos e exige novo login." />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

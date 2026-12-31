@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Agilium.Mobile.Core.ViewModels;assembly=Agilium.Mobile.Core"
+             xmlns:controls="clr-namespace:Agilium.Mobile.Controls"
+             x:Class="Agilium.Mobile.Views.MorePage"
+             x:DataType="vm:MoreViewModel"
+             Title="Mais">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <controls:ReadOnlyBadge />
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Sessão" Style="{StaticResource SectionTitleLabel}" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="{Binding CompanyName}" Style="{StaticResource BodyLabel}" />
+                    <Label Text="{Binding UserDisplayName, StringFormat='Usuário: {0}'}" Style="{StaticResource BodyLabel}" />
+                    <Label Text="{Binding UserName, StringFormat='Login: {0}'}" Style="{StaticResource CaptionLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Trocar empresa"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding SwitchCompanyCommand}"
+                    SemanticProperties.Description="Trocar empresa" />
+            <Button Text="Sair"
+                    Style="{StaticResource DangerButton}"
+                    Command="{Binding SignOutCommand}"
+                    SemanticProperties.Description="Sair do aplicativo" />
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Desbloqueio por biometria" Style="{StaticResource SectionTitleLabel}" SemanticProperties.HeadingLevel="Level2" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Label VerticalOptions="Center"
+                               Text="Exigir biometria ao abrir o app"
+                               Style="{StaticResource BodyLabel}" />
+                        <Switch Grid.Column="1"
+                                IsToggled="{Binding IsBiometricEnabled}"
+                                IsEnabled="{Binding IsBiometricAvailable}"
+                                SemanticProperties.Description="Exigir biometria ao abrir o aplicativo" />
+                    </Grid>
+                    <Label Text="{Binding BiometricHint}" Style="{StaticResource CaptionLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Servidor" Style="{StaticResource SectionTitleLabel}" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="Endereço da API do Manager (ex.: http://10.0.2.2:5179)." Style="{StaticResource CaptionLabel}" />
+                    <Entry Text="{Binding ManagerBaseUrl}"
+                           Keyboard="Url"
+                           Placeholder="http://10.0.2.2:5179"
+                           ClearButtonVisibility="WhileEditing"
+                           SemanticProperties.Description="Endereço da API do Manager" />
+                    <Button Text="Salvar endereço"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding SaveServerCommand}"
+                            SemanticProperties.Description="Salvar endereço do servidor" />
+                    <Label IsVisible="{Binding HasServerMessage}"
+                           Text="{Binding ServerMessage}"
+                           Style="{StaticResource BodyLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Sobre" Style="{StaticResource SectionTitleLabel}" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="{Binding AppVersion, StringFormat='Agilium Mobile versão {0}'}" Style="{StaticResource BodyLabel}" />
+                    <Label Style="{StaticResource CaptionLabel}"
+                           Text="O conteúdo é oculto no seletor de aplicativos e a captura de tela é bloqueada. Nenhuma senha é armazenada; o token fica no armazenamento seguro do aparelho." />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

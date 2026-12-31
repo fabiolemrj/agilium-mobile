@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Agilium.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Agilium.Mobile.Views"
+    FlyoutBehavior="Disabled"
+    Title="Agilium Mobile">
+
+    <ShellContent Route="loading" ContentTemplate="{DataTemplate views:StartupPage}" />
+    <ShellContent Route="login" ContentTemplate="{DataTemplate views:LoginPage}" />
+
+    <TabBar x:Name="MainTabs" Route="main">
+        <ShellContent x:Name="DashboardTab"
+                      Route="painel"
+                      Title="Painel"
+                      Icon="tab_painel.png"
+                      ContentTemplate="{DataTemplate views:DashboardPage}" />
+        <ShellContent x:Name="SalesTab"
+                      Route="vendas"
+                      Title="Vendas"
+                      Icon="tab_vendas.png"
+                      ContentTemplate="{DataTemplate views:SalesModulePage}" />
+        <ShellContent x:Name="CashTab"
+                      Route="caixa"
+                      Title="Caixa"
+                      Icon="tab_caixa.png"
+                      ContentTemplate="{DataTemplate views:CashModulePage}" />
+        <ShellContent x:Name="FinanceTab"
+                      Route="financeiro"
+                      Title="Financeiro"
+                      Icon="tab_financeiro.png"
+                      ContentTemplate="{DataTemplate views:FinanceModulePage}" />
+        <ShellContent x:Name="MoreTab"
+                      Route="mais"
+                      Title="Mais"
+                      Icon="tab_mais.png"
+                      ContentTemplate="{DataTemplate views:MorePage}" />
+    </TabBar>
+
+</Shell>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Agilium.Mobile.Core.ViewModels;assembly=Agilium.Mobile.Core"
+             xmlns:controls="clr-namespace:Agilium.Mobile.Controls"
+             x:Class="Agilium.Mobile.Views.DashboardPage"
+             x:DataType="vm:DashboardViewModel"
+             Title="Painel">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <controls:ReadOnlyBadge />
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Empresa ativa" Style="{StaticResource CaptionLabel}" />
+                    <Label Text="{Binding CompanyName}"
+                           Style="{StaticResource SectionTitleLabel}"
+                           FontSize="18"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="{Binding UserDisplayName, StringFormat='Usuário: {0}'}" Style="{StaticResource BodyLabel}" />
+                    <Label Text="{Binding SessionExpirationText}" Style="{StaticResource CaptionLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border IsVisible="{Binding IsExpiringSoon}" Style="{StaticResource NoticeBorder}">
+                <Label Text="{Binding ExpirationBannerText}"
+                       TextColor="{AppThemeBinding Light={StaticResource Warning}, Dark={StaticResource WarningDark}}"
+                       SemanticProperties.Description="{Binding ExpirationBannerText}" />
+            </Border>
+
+            <Border IsVisible="{Binding IsReadAccessBlocked}" Style="{StaticResource NoticeBorder}">
+                <Label Text="{Binding ReadAccessNotice}"
+                       TextColor="{AppThemeBinding Light={StaticResource Warning}, Dark={StaticResource WarningDark}}" />
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Painel de indicadores (M-02)"
+                           Style="{StaticResource SectionTitleLabel}"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Label Style="{StaticResource BodyLabel}"
+                           Text="Os cards de vendas do dia, caixa aberto, contas vencidas e estoque com drill-down serão liberados na fase M1, junto com as consultas essenciais." />
+                    <Label Style="{StaticResource CaptionLabel}"
+                           Text="Este aplicativo é uma camada de supervisão e consulta: não realiza vendas, pagamentos, NFC-e, gaveta, balança ou impressão." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Trocar empresa"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding SwitchCompanyCommand}"
+                    SemanticProperties.Description="Trocar empresa" />
+            <Button Text="Sair"
+                    Style="{StaticResource DangerButton}"
+                    Command="{Binding SignOutCommand}"
+                    SemanticProperties.Description="Sair do aplicativo" />
+
+            <Button Text="Atualizar sessão"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding RefreshCommand}"
+                    SemanticProperties.Description="Atualizar informações da sessão" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
