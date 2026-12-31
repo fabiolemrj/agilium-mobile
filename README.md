@@ -8,6 +8,8 @@ O Mobile não será executado em Docker e deverá consumir as APIs públicas.
 
 - [Planejamento de recursos](docs/PLANEJAMENTO_MOBILE.md) — matriz de recursos, prioridades, fases e pendencias.
 - [Arquitetura do Agilium Mobile](docs/ARQUITETURA_MOBILE.md) — tecnologia e escopo.
+- [Recursos de interacao do usuario](docs/MOBILE_INTERACAO_USUARIO.md) — catalogo I-01..I-42, prioridade por fase, dependencias e criterios de aceite.
+- [Prompt de implementacao do Mobile](docs/PROMPT_IMPLEMENTACAO_MOBILE.md) — handoff completo para implementar o app em outra maquina (ambiente, contratos das APIs, fases, validacao).
 
 ## Posicionamento
 

@@ -148,3 +148,13 @@ flowchart LR
 | Configuracoes | `GET /api/v1/settings` | Manager | `TAG:1015` |
 | PDV operador | `GET /api/v1/pdv/operator/status` | PDV | `application=PDV` + 2134–2139 |
 | Venda PDV | `GET /api/v1/pdv/venda/{id}` | PDV | `application=PDV` + tags de venda |
+
+## 11. Interacao do usuario
+
+Catalogo de recursos de interacao (`I-01`..`I-42`), prioridade por fase e dependencias em [MOBILE_INTERACAO_USUARIO.md](MOBILE_INTERACAO_USUARIO.md). Prompt de implementacao para outra maquina em [PROMPT_IMPLEMENTACAO_MOBILE.md](PROMPT_IMPLEMENTACAO_MOBILE.md). Destaques por fase:
+
+- **M0:** selecao de empresa com busca, biometria de desbloqueio, tela de privacidade, aviso de sessao, troca de empresa, barra de abas, estados de carregando/vazio/erro, modo somente leitura, tratamento 401/403/409/503.
+- **M1:** pesquisa global, filtros em chips, pull-to-refresh, rolagem infinita, mascara de valores, tema claro/escuro, acessibilidade, compartilhar/copiar, cards com drill-down.
+- **M2:** graficos simples e supervisao do PDV com atualizacao manual.
+- **M3:** confirmacao de escrita com motivo e leitor de codigo de barras na contagem de inventario.
+- **M4:** deep links, notificacoes (in-app e push), preferencias, offline com aviso, atalhos e widgets.

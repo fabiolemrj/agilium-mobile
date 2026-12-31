@@ -9,6 +9,7 @@
 ## Escopo planejado
 
 Detalhamento, matriz de prioridades e fases em [PLANEJAMENTO_MOBILE.md](PLANEJAMENTO_MOBILE.md).
+Recursos de interacao do usuario em [MOBILE_INTERACAO_USUARIO.md](MOBILE_INTERACAO_USUARIO.md).
 
 | Prioridade | Recursos |
 |---|---|
